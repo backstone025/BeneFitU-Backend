@@ -36,7 +36,7 @@ public class UsersAppliedBenefits {
         this.status = applyStatus;
     }
 
-    public void updateApplyStatus(ApplyStatus status){
-        this.status =status;
+    public void updateApplyStatus(ApplyStatus status) {
+        this.status = status;
     }
 }

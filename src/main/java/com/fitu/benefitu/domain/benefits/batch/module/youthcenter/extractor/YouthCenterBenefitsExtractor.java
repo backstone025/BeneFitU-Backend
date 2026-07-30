@@ -2,8 +2,8 @@ package com.fitu.benefitu.domain.benefits.batch.module.youthcenter.extractor;
 
 import com.fitu.benefitu.domain.benefits.batch.module.BenefitsExtractor;
 import com.fitu.benefitu.domain.benefits.batch.module.RawBenefit;
-import com.fitu.benefitu.domain.benefits.types.BenefitStatus;
-import com.fitu.benefitu.domain.benefits.types.ExtractorId;
+import com.fitu.benefitu.domain.benefits.type.BenefitStatus;
+import com.fitu.benefitu.domain.benefits.type.ExtractorId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 public class YouthCenterBenefitsExtractor implements BenefitsExtractor {
     // 금액 추출 패턴: "12만 원", "100만원" 등
     private static final Pattern AMOUNT_PATTERN = Pattern.compile("(\\d+)(만)?\\s*원");
-    // 날짜 추출 패턴: "YYYYMMDD ~ YYYYMMDD" 에서 뒤쪽 날짜=
+    // 날짜 추출 패턴: "YYYYMMDD ~ YYYYMMDD" 에서 뒤쪽 날짜
     private static final Pattern DATE_PATTERN = Pattern.compile("(\\d{8})");
 
     @Override

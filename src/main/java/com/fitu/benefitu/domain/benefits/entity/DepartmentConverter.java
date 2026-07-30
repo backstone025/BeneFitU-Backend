@@ -1,6 +1,6 @@
 package com.fitu.benefitu.domain.benefits.entity;
 
-import com.fitu.benefitu.domain.benefits.types.SchoolType;
+import com.fitu.benefitu.domain.benefits.type.SchoolType;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 

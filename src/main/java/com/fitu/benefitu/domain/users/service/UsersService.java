@@ -2,8 +2,8 @@ package com.fitu.benefitu.domain.users.service;
 
 import com.fitu.benefitu.domain.auth.SecurityUtil;
 import com.fitu.benefitu.domain.benefits.service.BenefitsInnerService;
-import com.fitu.benefitu.domain.benefits.types.ResidenceType;
-import com.fitu.benefitu.domain.benefits.types.SchoolType;
+import com.fitu.benefitu.domain.benefits.type.ResidenceType;
+import com.fitu.benefitu.domain.benefits.type.SchoolType;
 import com.fitu.benefitu.domain.users.dto.*;
 import com.fitu.benefitu.domain.users.entity.Users;
 import com.fitu.benefitu.domain.users.entity.UsersDetails;
@@ -16,6 +16,7 @@ import com.fitu.benefitu.global.error.exception.GeneralException;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+@Slf4j
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -39,7 +41,7 @@ public class UsersService {
         if (user.getHasDetails()) {
             throw new GeneralException(UsersException.ALREADY_INSERTED_CONFLICT);
         }
-        System.out.println("[valid] 검증 시작");
+        log.info("[valid] 검증 시작");
         validateSubmitInfo(usersInfoSubmitRequest);
 
         user.toSubmittedUsers(usersInfoSubmitRequest.baseInfo());
@@ -80,14 +82,14 @@ public class UsersService {
         if (baseInfo.schoolName() == null || !SchoolType.checkSchoolName(baseInfo.schoolName())) {
             school = "존재하지 않거나 누락된 학교 이름입니다.";
         }
-        System.out.println("[valid] 학교 검증 완료");
+        log.info("[valid] 학교 검증 완료");
 
         // 2. 사용자 전공 검증
         String departmentName = null;
         if (baseInfo.department() == null || !SchoolType.checkDepartments(baseInfo.department())) {
             departmentName = "존재하지 않거나 누락된 학과 이름입니다.";
         }
-        System.out.println("[valid] 전공 검증 완료");
+        log.info("[valid] 전공 검증 완료");
 
         // 3. 사용자 학년 검증 (Null Safe)
         String grade = null;
@@ -95,14 +97,14 @@ public class UsersService {
         if (gradeValue == null || gradeValue > 5 || gradeValue <= 0) {
             grade = "학년은 1에서 5 사이로 입력해주세요.";
         }
-        System.out.println("[valid] 학년 검증 완료");
+        log.info("[valid] 학년 검증 완료");
 
         // 4. 사용자 거주지역 검증
         String residence = null;
         if (baseInfo.residence() == null || !ResidenceType.checkResidenceName(baseInfo.residence())) {
             residence = "존재하지 않거나 누락된 지역입니다.";
         }
-        System.out.println("[valid] 거주지역 검증 완료");
+        log.info("[valid] 거주지역 검증 완료");
 
         // 5. 사용자 생년월일 검증 (Null Safe)
         String birthday = null;
@@ -112,7 +114,7 @@ public class UsersService {
         } else if (birthDate.isAfter(LocalDate.now())) {
             birthday = "유효한 생년월일이 아닙니다. 미래의 날짜는 입력할 수 없습니다.";
         }
-        System.out.println("[valid] 생년월일 검증 완료");
+        log.info("[valid] 생년월일 검증 완료");
 
         // 6. 학점 검증 (오타 수정 및 Null Safe)
         String gpa = null;
@@ -120,7 +122,7 @@ public class UsersService {
         if (gpaValue == null || gpaValue > 4.5f || gpaValue < 0.0f) {
             gpa = "학점은 0.0에서 4.5 사이여야 합니다.";
         }
-        System.out.println("[valid] 학점 검증 완료");
+        log.info("[valid] 학점 검증 완료");
 
         // 7. 소득 분위 검증 (Null Safe)
         String incomeBracket = null;
@@ -128,7 +130,7 @@ public class UsersService {
         if (incomeBracketValue == null || incomeBracketValue < 1 || incomeBracketValue > 10) {
             incomeBracket = "소득 분위는 1에서 10 사이여야 합니다.";
         }
-        System.out.println("[valid] 소득 분위 검증 완료");
+        log.info("[valid] 소득 분위 검증 완료");
 
         // 하나라도 에러 메시지가 생성되었다면 묶어서 예외 던지기
         if (school != null || departmentName != null || grade != null
@@ -188,7 +190,7 @@ public class UsersService {
     public UsersInfoSubmitResponse updateInfo(UsersInfoSubmitRequest usersInfoSubmitRequest) {
         Long userId = SecurityUtil.getCurrentUserId();
         Users user = usersRepository.findById(userId).orElseThrow();
-        System.out.println("[valid] 검증 시작");
+        log.info("[valid] 검증 시작");
         validateSubmitInfo(usersInfoSubmitRequest);
 
         user.toSubmittedUsers(usersInfoSubmitRequest.baseInfo());

@@ -4,7 +4,6 @@ import com.fitu.benefitu.domain.auth.dto.AuthSignupRequest;
 import com.fitu.benefitu.domain.auth.dto.AuthSignupResponse;
 import com.fitu.benefitu.domain.auth.errors.AuthException;
 import com.fitu.benefitu.domain.users.entity.Users;
-import com.fitu.benefitu.domain.users.errors.UsersException;
 import com.fitu.benefitu.domain.users.repository.UsersRepository;
 import com.fitu.benefitu.global.error.exception.GeneralException;
 import lombok.RequiredArgsConstructor;

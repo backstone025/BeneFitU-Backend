@@ -4,8 +4,8 @@ import com.fitu.benefitu.domain.benefits.entity.BenefitTargetConditions;
 import com.fitu.benefitu.domain.benefits.entity.Benefits;
 import com.fitu.benefitu.domain.benefits.repository.BenefitTargetConditionsRepository;
 import com.fitu.benefitu.domain.benefits.repository.BenefitsRepository;
-import com.fitu.benefitu.domain.benefits.types.ResidenceType;
-import com.fitu.benefitu.domain.benefits.types.SchoolType;
+import com.fitu.benefitu.domain.benefits.type.ResidenceType;
+import com.fitu.benefitu.domain.benefits.type.SchoolType;
 import com.fitu.benefitu.domain.users.entity.Users;
 import com.fitu.benefitu.domain.users.entity.UsersAppliedBenefits;
 import com.fitu.benefitu.domain.users.errors.UsersException;
@@ -13,6 +13,7 @@ import com.fitu.benefitu.domain.users.repository.UsersAppliedBenefitsRepository;
 import com.fitu.benefitu.domain.users.type.ApplyStatus;
 import com.fitu.benefitu.global.error.exception.GeneralException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,8 +21,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -39,37 +42,40 @@ public class BenefitsInnerService {
 
         // 1. 루프 밖에서 전체 TargetConditions를 한 번에 조회하여 Map으로 캐싱 (N+1 방지)
         List<BenefitTargetConditions> allTargets = benefitTargetConditionsRepository.findAll();
-        System.out.println("[DEBUG] 전체 타겟 조건 개수: " + allTargets.size());
+        log.info("[DEBUG] 전체 타겟 조건 개수: {}", allTargets.size());
         Map<Benefits, BenefitTargetConditions> targetMap = allTargets.stream()
                 .collect(Collectors.toMap(BenefitTargetConditions::getBenefit, target -> target, (a, b) -> a));
 
+        // 2. 기존 DB 신청 내역 전체를 한 번에 조회하여 Set으로 메모리 캐싱 (N+1 방지)
+        List<UsersAppliedBenefits> appliedBenefits = usersAppliedBenefitsRepository.findAll();
+        Set<String> appliedBenefitsKeys = appliedBenefits.stream()
+                .map(e -> e.getUser().getId() + "-" + e.getBenefit().getId())
+                .collect(Collectors.toSet());
 
-            for (Benefits benefit : allBenefits) {
-                // DB 조회 대신 미리 준비한 Map 메모리에서 쏙 꺼내오기
-                BenefitTargetConditions target = targetMap.get(benefit);
+        for (Benefits benefit : allBenefits) {
+            // DB 조회 대신 미리 준비한 Map 메모리에서 쏙 꺼내오기
+            BenefitTargetConditions target = targetMap.get(benefit);
 
-                if (target == null || !canApplyBenefits(users, target)) {
-                    continue;
-                }
+            if (target == null || !canApplyBenefits(users, target)) {
+                continue;
+            }
 
-                // ⚠️ 주의: 데이터 정합성상 중복 체크가 필요하지만, 이 역시 N+1 여지가 있으므로
-                // 전체 신청 목록을 상단에서 캐싱해서 비교하거나, DB 제약조건(Unique Key)에 의존하고
-                // 루프 내 쿼리를 최소화하는 방향을 추천합니다. 일단 정석 체크 유지:
-                if (usersAppliedBenefitsRepository.existsByUserAndBenefit(users, benefit)) {
-                    continue;
-                }
+            // DB exists 쿼리 대신 메모리의 Set.contains()로 검증
+            String key = users.getId() + "-" + benefit.getId();
+            if (appliedBenefitsKeys.contains(key)) {
+                continue;
+            }
 
-                //TODO : 초기 상태 미신청 상태 하나 띄워놓기
-                UsersAppliedBenefits appliedBenefit = new UsersAppliedBenefits(
-                        users,
-                        benefit,
-                        LocalDate.now(),
-                        ApplyStatus.NOT_APPLIED
-                );
-                usersAppliedBenefitsList.add(appliedBenefit);
+            UsersAppliedBenefits appliedBenefit = new UsersAppliedBenefits(
+                    users,
+                    benefit,
+                    LocalDate.now(),
+                    ApplyStatus.NOT_APPLIED
+            );
+            usersAppliedBenefitsList.add(appliedBenefit);
 
         }
-        System.out.println("[DEBUG] 최종 저장될 UsersAppliedBenefits 개수: " + usersAppliedBenefitsList.size());
+        log.info("[DEBUG] 최종 저장될 UsersAppliedBenefits 개수: {}", usersAppliedBenefitsList.size());
         usersAppliedBenefitsRepository.saveAll(usersAppliedBenefitsList);
 
         usersAppliedBenefitsRepository.flush();
@@ -83,23 +89,28 @@ public class BenefitsInnerService {
 
         // 1. 루프 밖에서 전체 TargetConditions를 한 번에 조회하여 Map으로 캐싱 (N+1 방지)
         List<BenefitTargetConditions> allTargets = benefitTargetConditionsRepository.findAll();
-        System.out.println("[DEBUG] 전체 타겟 조건 개수: " + allTargets.size());
+        log.info("[DEBUG] 전체 타겟 조건 개수: {}", allTargets.size());
         Map<Benefits, BenefitTargetConditions> targetMap = allTargets.stream()
                 .collect(Collectors.toMap(BenefitTargetConditions::getBenefit, target -> target, (a, b) -> a));
 
+        // 2. 기존 DB 신청 내역 전체를 한 번에 조회하여 Set으로 메모리 캐싱 (N+1 방지)
+        List<UsersAppliedBenefits> appliedBenefits = usersAppliedBenefitsRepository.findAll();
+        Set<String> appliedBenefitsKeys = appliedBenefits.stream()
+                .map(e -> e.getUser().getId() + "-" + e.getBenefit().getId())
+                .collect(Collectors.toSet());
+
+
         for (Users user : allUsers) {
             for (Benefits benefit : allBenefits) {
-                // DB 조회 대신 미리 준비한 Map 메모리에서 쏙 꺼내오기
                 BenefitTargetConditions target = targetMap.get(benefit);
 
                 if (target == null || !canApplyBenefits(user, target)) {
                     continue;
                 }
 
-                // ⚠️ 주의: 데이터 정합성상 중복 체크가 필요하지만, 이 역시 N+1 여지가 있으므로
-                // 전체 신청 목록을 상단에서 캐싱해서 비교하거나, DB 제약조건(Unique Key)에 의존하고
-                // 루프 내 쿼리를 최소화하는 방향을 추천합니다. 일단 정석 체크 유지:
-                if (usersAppliedBenefitsRepository.existsByUserAndBenefit(user, benefit)) {
+                // DB exists 쿼리 대신 메모리의 Set.contains()로 검증
+                String key = user.getId() + "-" + benefit.getId();
+                if (appliedBenefitsKeys.contains(key)) {
                     continue;
                 }
 
@@ -112,7 +123,7 @@ public class BenefitsInnerService {
                 usersAppliedBenefitsList.add(appliedBenefit);
             }
         }
-        System.out.println("[DEBUG] 최종 저장될 UsersAppliedBenefits 개수: " + usersAppliedBenefitsList.size());
+        log.info("[DEBUG] 최종 저장될 UsersAppliedBenefits 개수: {}", usersAppliedBenefitsList.size());
         usersAppliedBenefitsRepository.saveAll(usersAppliedBenefitsList);
 
         usersAppliedBenefitsRepository.flush();
@@ -142,7 +153,7 @@ public class BenefitsInnerService {
         return usersAppliedBenefitsRepository.save(usersAppliedBenefits);
     }
 
-    // 💡 단건 루프 딜리트 대신 deleteAllInBatch를 사용하여 단 한 번의 쿼리로 삭제 성능 업그레이드
+    // 단건 루프 지연 대신 deleteAllInBatch를 사용하여 단 한 번의 쿼리로 삭제 성능 업그레이드
     public void deleteAllUsersAppliedBenefitsByUsers(Users users) {
         List<UsersAppliedBenefits> usersAppliedBenefits = usersAppliedBenefitsRepository.findByUser(users);
         usersAppliedBenefitsRepository.deleteAllInBatch(usersAppliedBenefits);

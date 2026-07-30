@@ -10,8 +10,8 @@ import com.fitu.benefitu.domain.benefits.entity.BenefitNotes;
 import com.fitu.benefitu.domain.benefits.entity.BenefitScoringWeights;
 import com.fitu.benefitu.domain.benefits.entity.BenefitTargetConditions;
 import com.fitu.benefitu.domain.benefits.entity.Benefits;
-import com.fitu.benefitu.domain.benefits.types.BenefitCategory;
-import com.fitu.benefitu.domain.benefits.types.BenefitStatus;
+import com.fitu.benefitu.domain.benefits.type.BenefitCategory;
+import com.fitu.benefitu.domain.benefits.type.BenefitStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -38,7 +38,9 @@ public class ExtractEngine {
 
     public Benefits extractBenefits(RawBenefit rawBenefit) {
         BenefitsExtractor.DeadlineResult deadline = youthCenterBenefitsExtractor.extractDeadLine(rawBenefit);
-        if(deadline == null) {return null;}
+        if (deadline == null) {
+            return null;
+        }
 
         BenefitStatus status = youthCenterBenefitsExtractor.extractBenefitStatus(rawBenefit, deadline);
         return Benefits.builder()
@@ -86,14 +88,11 @@ public class ExtractEngine {
         // 카테고리 분류 로직
         if (Boolean.TRUE.equals(youthCenterBenefitsCategoryExtractor.isNational(raw))) {
             categories.add(BenefitCategory.NATIONAL);
-        }
-        else if (Boolean.TRUE.equals(youthCenterBenefitsCategoryExtractor.isRegional(raw))) {
+        } else if (Boolean.TRUE.equals(youthCenterBenefitsCategoryExtractor.isRegional(raw))) {
             categories.add(BenefitCategory.REGIONAL);
-        }
-        else if(Boolean.TRUE.equals(youthCenterBenefitsCategoryExtractor.isCorporate(raw))) {
+        } else if (Boolean.TRUE.equals(youthCenterBenefitsCategoryExtractor.isCorporate(raw))) {
             categories.add(BenefitCategory.CORPORATE);
-        }
-        else {
+        } else {
             categories.add(BenefitCategory.CONDITIONAL);
         }
 

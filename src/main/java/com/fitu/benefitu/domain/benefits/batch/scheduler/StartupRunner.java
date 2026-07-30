@@ -8,13 +8,17 @@ import com.fitu.benefitu.domain.users.entity.Users;
 import com.fitu.benefitu.domain.users.repository.UsersRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Slf4j
 @Component
+@Profile("init")    // 'init' 프로필로 스프링을 실행할 때만 이 클래스가 활성화
 @RequiredArgsConstructor
 public class StartupRunner {
 
@@ -26,16 +30,18 @@ public class StartupRunner {
     @EventListener(ApplicationReadyEvent.class)
     @Transactional
     public void onApplicationReady() {
-//        // 테스트 목적으로 임시로 잠가둡니다.
-//        // 서버가 완전히 켜진 직후 배치를 실행합니다.
-//        batchService.BatchAll();
-//        System.out.println("[batch] 작업 완료했습니다.");
-//        // 새로 받아온 데이터에 대해 기존 사용자별 신청할 수 있는 혜택을 추출 및 저장합니다.
-//        List<Users> users = usersRepository.findAll();
-//        System.out.println("[inner service] 등록된 사용자 : "+users.size());
-//        List<Benefits> benefits = benefitsRepository.findAll();
-//        System.out.println("[inner service] 등록된 혜택 : "+benefits.size());
-//        benefitsInnerService.updateAllUsersAppliedBenefits(users, benefits);
-//        System.out.println("[inner service] 모든 UsersAppliedBenefits 등록 마쳤습니다.");
+        log.info("[StartupRunner] 초기 데이터 수집 배치를 시작합니다.");
+        // 1. 공공 데이터 수집 배치 실행
+        batchService.batchAll();
+        log.info("[StartupRunner] 공공 데이터 수집 완료");
+
+        // 2. 사용자별 신청 가능 혜택 연산 및 저장
+        List<Users> users = usersRepository.findAll();
+        List<Benefits> benefits = benefitsRepository.findAll();
+        log.info("[StartupRunner] 연산 대상 - 사용자: {}명, 혜택: {}건", users.size(), benefits.size());
+
+        benefitsInnerService.updateAllUsersAppliedBenefits(users, benefits);
+        log.info("[StartupRunner] 모든 UsersAppliedBenefits 등록을 마쳤습니다.");
     }
 }
+

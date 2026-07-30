@@ -1,8 +1,8 @@
 package com.fitu.benefitu.domain.auth.controller;
 
-import com.fitu.benefitu.domain.auth.service.AuthService;
 import com.fitu.benefitu.domain.auth.dto.AuthSignupRequest;
 import com.fitu.benefitu.domain.auth.dto.AuthSignupResponse;
+import com.fitu.benefitu.domain.auth.service.AuthService;
 import com.fitu.benefitu.domain.users.entity.Users;
 import com.fitu.benefitu.domain.users.repository.UsersRepository;
 import com.fitu.benefitu.global.config.auth.JwtProvider;
@@ -27,7 +27,6 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtProvider jwtProvider; // JWT 토큰 발행용 컴포넌트
 
-    // AuthController.java
     @PostMapping("/login")
     public ApiResponse<LoginResponse> login(@RequestBody LoginRequest request) {
         // 1. 인증 위임 (검증 및 인증 객체 생성)

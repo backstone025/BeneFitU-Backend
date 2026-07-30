@@ -3,14 +3,16 @@ package com.fitu.benefitu.domain.benefits.batch.engine;
 import com.fitu.benefitu.domain.benefits.batch.module.FetchedResults;
 import com.fitu.benefitu.domain.benefits.batch.module.RawBenefit;
 import com.fitu.benefitu.domain.benefits.batch.module.youthcenter.fetcher.YouthCenterFethcher;
-import com.fitu.benefitu.domain.benefits.types.ExtractorId;
-import com.fitu.benefitu.domain.benefits.types.ResidenceType;
+import com.fitu.benefitu.domain.benefits.type.ExtractorId;
+import com.fitu.benefitu.domain.benefits.type.ResidenceType;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class FetchEngine {
@@ -43,9 +45,9 @@ public class FetchEngine {
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt(); // 인터럽트 처리
-                System.err.println("배치 작업이 중단되었습니다.");
+                log.info("배치 작업이 중단되었습니다.");
             } catch (Exception e) {
-                System.err.println("지역 데이터 패치 최종 실패 [" + region + "]: " + e.getMessage());
+                log.info("지역 데이터 패치 최종 실패 [" + region + "]: " + e.getMessage());
             }
         }
         return rawBenefits;
@@ -59,7 +61,7 @@ public class FetchEngine {
                 return youthCenterFethcher.fetchBenefits(id, region, page, size);
             } catch (Exception e) {
                 retryCount++;
-                System.err.println("호출 실패, 재시도 중... [" + retryCount + "] " + region);
+                log.info("호출 실패, 재시도 중... [" + retryCount + "] " + region);
                 Thread.sleep(1000 * retryCount); // 재시도할수록 대기 시간 증가 (Exponential Backoff)
             }
         }

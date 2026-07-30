@@ -1,9 +1,8 @@
-package com.fitu.benefitu.domain.benefits.types;
+package com.fitu.benefitu.domain.benefits.type;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -125,8 +124,8 @@ public enum SchoolType {
     public static Department getDepartmentByDepartmentName(String departmentName) {
         if (departmentName == null) return null; // 방어 코드 추가
 
-        for(Department department : SchoolType.INCHEON.getDepartments()) {
-            if(department.getDepartmentName().equals(departmentName)) {
+        for (Department department : SchoolType.INCHEON.getDepartments()) {
+            if (department.getDepartmentName().equals(departmentName)) {
                 return department;
             }
         }
@@ -143,7 +142,7 @@ public enum SchoolType {
 
     public static boolean checkSchoolName(String schoolName) {
         if (schoolName == null || schoolName.isEmpty()) return false;
-        for(SchoolType type : values()) {
+        for (SchoolType type : values()) {
             if (type.getSchoolName().equals(schoolName)) return true;
         }
         return false;
@@ -152,9 +151,9 @@ public enum SchoolType {
     public static boolean checkDepartments(String departmentName) {
         if (departmentName == null) return false; // 방어 코드 추가
 
-        for(Department department : SchoolType.INCHEON.getDepartments()) {
+        for (Department department : SchoolType.INCHEON.getDepartments()) {
             // 순서를 바꾸면 departmentName이 null이어도 안전하게 false를 반환합니다.
-            if(department.getDepartmentName().equals(departmentName)) {
+            if (department.getDepartmentName().equals(departmentName)) {
                 return true;
             }
         }

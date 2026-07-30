@@ -1,4 +1,4 @@
-package com.fitu.benefitu.domain.benefits.types;
+package com.fitu.benefitu.domain.benefits.type;
 
 public enum BenefitStatus {
     SAFE_SCOPED,   // 안정된 상태(특정 기간동안)

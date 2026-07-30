@@ -25,8 +25,8 @@ public class Users {
 
     public void toSubmittedUsers(BaseInfoDto baseInfoDto) {
         this.name = baseInfoDto.name();
-        this.schoolName= baseInfoDto.schoolName();
-        this.department= baseInfoDto.department();
+        this.schoolName = baseInfoDto.schoolName();
+        this.department = baseInfoDto.department();
         this.grade = baseInfoDto.grade();
         this.residence = baseInfoDto.residence();
         this.birthDate = baseInfoDto.birthDate();

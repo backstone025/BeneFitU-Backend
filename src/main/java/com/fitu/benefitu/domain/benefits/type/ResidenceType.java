@@ -1,4 +1,4 @@
-package com.fitu.benefitu.domain.benefits.types;
+package com.fitu.benefitu.domain.benefits.type;
 
 import lombok.Getter;
 
@@ -30,7 +30,9 @@ public enum ResidenceType {
     }
 
     public static ResidenceType getResidenceTypeByResidenceName(String residenceName) {
-        if (residenceName == null) {return null;}
+        if (residenceName == null) {
+            return null;
+        }
         for (ResidenceType residenceType : ResidenceType.values()) {
             if (residenceType.getResidenceName().equals(residenceName)) {
                 return residenceType;
@@ -39,9 +41,9 @@ public enum ResidenceType {
         return null;
     }
 
-    public static boolean checkResidenceName(String residenceName){
-        for(ResidenceType type : values()){
-            if(type.getResidenceName().equals(residenceName)){
+    public static boolean checkResidenceName(String residenceName) {
+        for (ResidenceType type : values()) {
+            if (type.getResidenceName().equals(residenceName)) {
                 return true;
             }
         }

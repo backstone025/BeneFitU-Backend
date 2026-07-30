@@ -11,7 +11,7 @@ public enum UsersException implements BaseErrorCode {
     private String message;
     private HttpStatus httpStatus;
 
-    UsersException(String code, String message, HttpStatus httpStatus){
+    UsersException(String code, String message, HttpStatus httpStatus) {
         this.code = code;
         this.message = message;
         this.httpStatus = httpStatus;

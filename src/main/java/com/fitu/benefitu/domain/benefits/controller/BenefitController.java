@@ -26,26 +26,23 @@ public class BenefitController {
     }
 
     @GetMapping("/count-by-category")
-    public ResponseEntity<ApiResponse<CountByCategoryResponse>> getBenefitsCountByCategory(){
+    public ResponseEntity<ApiResponse<CountByCategoryResponse>> getBenefitsCountByCategory() {
         return ResponseEntity.ok(ApiResponse.success(benefitsService.getCountByCategory()));
     }
 
     @GetMapping("/total-amount")
-    public ResponseEntity<ApiResponse<GetTotalAmountResponse>> getBenefitsTotalAmount(){
+    public ResponseEntity<ApiResponse<GetTotalAmountResponse>> getBenefitsTotalAmount() {
         return ResponseEntity.ok(ApiResponse.success(benefitsService.getTotalAmount()));
     }
 
     @GetMapping("/applied")
-    public ResponseEntity<ApiResponse<GetAppliedBenefitsResponse>> getAppliedBenefits(
-            // defaultValue를 지정하여 파라미터가 누락되어도 500 에러가 나지 않도록 방어합니다.
-            @RequestParam(value = "pageNumber", defaultValue = "0") int pageNumber
-    ){
-        return ResponseEntity.ok(ApiResponse.success(benefitsService.getAppliedBenefits(pageNumber)));
+    public ResponseEntity<ApiResponse<GetAppliedBenefitsResponse>> getAppliedBenefits() {
+        return ResponseEntity.ok(ApiResponse.success(benefitsService.getAppliedBenefits()));
     }
 
     @GetMapping("/{benefitId}")
     public ResponseEntity<ApiResponse<GetBenefitsDetailsResponse>> getBenefitDetils(
-            @PathVariable("benefitId") Long benefitId){
+            @PathVariable("benefitId") Long benefitId) {
         return ResponseEntity.ok(ApiResponse.success(benefitsService.getBenefitsDetails(benefitId)));
     }
 

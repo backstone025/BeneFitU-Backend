@@ -10,7 +10,7 @@ public enum BenefitsException implements BaseErrorCode {
     private String message;
     private HttpStatus httpStatus;
 
-    BenefitsException(String code, String message, HttpStatus httpStatus){
+    BenefitsException(String code, String message, HttpStatus httpStatus) {
         this.code = code;
         this.message = message;
         this.httpStatus = httpStatus;

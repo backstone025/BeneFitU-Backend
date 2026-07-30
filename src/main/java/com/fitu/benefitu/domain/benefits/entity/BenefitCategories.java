@@ -1,6 +1,6 @@
 package com.fitu.benefitu.domain.benefits.entity;
 
-import com.fitu.benefitu.domain.benefits.types.BenefitCategory;
+import com.fitu.benefitu.domain.benefits.type.BenefitCategory;
 import jakarta.persistence.*;
 import lombok.*;
 

@@ -3,8 +3,8 @@ package com.fitu.benefitu.domain.benefits.batch.module.youthcenter.dto;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fitu.benefitu.domain.benefits.batch.module.FetchedResults;
 import com.fitu.benefitu.domain.benefits.batch.module.RawBenefit;
-import com.fitu.benefitu.domain.benefits.types.ExtractorId;
-import com.fitu.benefitu.domain.benefits.types.ResidenceType;
+import com.fitu.benefitu.domain.benefits.type.ExtractorId;
+import com.fitu.benefitu.domain.benefits.type.ResidenceType;
 import lombok.Getter;
 
 import java.util.List;

@@ -1,6 +1,6 @@
 package com.fitu.benefitu.domain.benefits.batch.module;
 
-import com.fitu.benefitu.domain.benefits.types.ExtractorId;
+import com.fitu.benefitu.domain.benefits.type.ExtractorId;
 
 import java.util.List;
 

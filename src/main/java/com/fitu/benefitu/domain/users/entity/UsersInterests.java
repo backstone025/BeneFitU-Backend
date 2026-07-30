@@ -1,12 +1,10 @@
 package com.fitu.benefitu.domain.users.entity;
 
-import com.fitu.benefitu.domain.benefits.types.BenefitCategory;
+import com.fitu.benefitu.domain.benefits.type.BenefitCategory;
 import com.fitu.benefitu.domain.users.dto.DetailInfoRequest;
 import jakarta.persistence.*;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;

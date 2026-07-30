@@ -1,8 +1,8 @@
 package com.fitu.benefitu.domain.benefits.batch.module;
 
 import com.fitu.benefitu.domain.benefits.batch.module.youthcenter.dto.YouthPolicyApiResponse;
-import com.fitu.benefitu.domain.benefits.types.ResidenceType;
-import com.fitu.benefitu.domain.benefits.types.SchoolType;
+import com.fitu.benefitu.domain.benefits.type.ResidenceType;
+import com.fitu.benefitu.domain.benefits.type.SchoolType;
 
 public record RawBenefit(
         // 카테고리 활용

@@ -2,8 +2,8 @@ package com.fitu.benefitu.domain.benefits.batch.module.youthcenter.extractor;
 
 import com.fitu.benefitu.domain.benefits.batch.module.BenefitsTargetConditionsExtractor;
 import com.fitu.benefitu.domain.benefits.batch.module.RawBenefit;
-import com.fitu.benefitu.domain.benefits.types.ResidenceType;
-import com.fitu.benefitu.domain.benefits.types.SchoolType;
+import com.fitu.benefitu.domain.benefits.type.ResidenceType;
+import com.fitu.benefitu.domain.benefits.type.SchoolType;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;

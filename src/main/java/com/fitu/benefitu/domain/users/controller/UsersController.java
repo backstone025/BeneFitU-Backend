@@ -23,19 +23,19 @@ public class UsersController {
     }
 
     @GetMapping("/info")
-    public ResponseEntity<ApiResponse<UsersInfoSubmitResponse>> getInfo(){
+    public ResponseEntity<ApiResponse<UsersInfoSubmitResponse>> getInfo() {
         return ResponseEntity.ok(ApiResponse.success(usersService.getInfo()));
     }
 
     @PatchMapping("/info")
     public ResponseEntity<ApiResponse<UsersInfoSubmitResponse>> updateInfo(
             @RequestBody UsersInfoSubmitRequest usersInfoSubmitRequest
-    ){
+    ) {
         return ResponseEntity.ok(ApiResponse.success(usersService.updateInfo(usersInfoSubmitRequest)));
     }
 
     @GetMapping("/meta-data")
-    public ResponseEntity<ApiResponse<UsersMetadataResponse>> getMetaData(){
+    public ResponseEntity<ApiResponse<UsersMetadataResponse>> getMetaData() {
         return ResponseEntity.ok(ApiResponse.success(usersService.getMetadata()));
     }
 }
