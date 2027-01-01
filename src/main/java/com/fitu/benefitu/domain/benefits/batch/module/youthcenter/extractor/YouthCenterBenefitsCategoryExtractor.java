@@ -38,16 +38,16 @@ public class YouthCenterBenefitsCategoryExtractor implements BenefitCategoryExtr
                 || text.contains("시립") || text.contains("도립") || text.contains("지자체");
     }
 
-    @Override
-    public Boolean isConditional(RawBenefit rawBenefit) {
-        // 위 3가지에 해당하지 않지만 장학/학비/등록금 관련 키워드가 있는 경우
-        String text = getCombinedText(rawBenefit);
-        boolean isScholarshipRelated = text.contains("장학") || text.contains("학비") || text.contains("등록금");
-
-        // 국가지원, 지역지원, 기업지원이 모두 아닌 경우 true
-        return isScholarshipRelated
-                && !Boolean.TRUE.equals(isNational(rawBenefit))
-                && !Boolean.TRUE.equals(isRegional(rawBenefit))
-                && !Boolean.TRUE.equals(isCorporate(rawBenefit));
-    }
+//    @Override
+//    public Boolean isConditional(RawBenefit rawBenefit) {
+//        // 위 3가지에 해당하지 않지만 장학/학비/등록금 관련 키워드가 있는 경우
+//        String text = getCombinedText(rawBenefit);
+//        boolean isScholarshipRelated = text.contains("장학") || text.contains("학비") || text.contains("등록금");
+//
+//        // 국가지원, 지역지원, 기업지원이 모두 아닌 경우 true
+//        return isScholarshipRelated
+//                && !Boolean.TRUE.equals(isNational(rawBenefit))
+//                && !Boolean.TRUE.equals(isRegional(rawBenefit))
+//                && !Boolean.TRUE.equals(isCorporate(rawBenefit));
+//    }
 }
