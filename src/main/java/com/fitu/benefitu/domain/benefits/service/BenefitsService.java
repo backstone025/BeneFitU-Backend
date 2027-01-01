@@ -152,7 +152,8 @@ public class BenefitsService {
                                 a.getAppliedAt().toString(),
                                 a.getStatus().toString()
                         )).toList();
-        return new GetAppliedBenefitsResponse(appliedBenefitsList);
+        int benefitCount = appliedBenefitsList.size();
+        return new GetAppliedBenefitsResponse(benefitCount, appliedBenefitsList);
     }
 
     public GetBenefitsDetailsResponse getBenefitsDetails(Long benefitId) {
